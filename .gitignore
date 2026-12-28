@@ -1,0 +1,18 @@
+# Build & Cache Artifacts
+lean/.lake/
+build/*
+!build/trophy_wall.json
+build_axioms.log
+python/proofplane/*.so
+**/__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+rust/proofplane-rs/target/
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk

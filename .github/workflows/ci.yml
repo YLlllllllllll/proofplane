@@ -1,0 +1,63 @@
+name: ProofPlane Verification, Native FFI & Artifact CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lean4-and-native:
+    name: Lean 4 Proofs + Zero-Dep C99 + Python C-Ext + 1M DRT + 30-Mutant IronSpec++
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4.37.1
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.1
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python test & figure dependencies
+        run: python -m pip install --upgrade pip pytest matplotlib numpy
+
+      - name: Build Lean 4 Proofs & Zero-Axiom Audit
+        run: |
+          cd lean
+          lake build
+          lake env lean ProofPlane/AxiomAudit.lean | tee ../build_axioms.log
+          ! grep -E "sorryAx|Lean\.trustCompiler" ../build_axioms.log
+
+      - name: Build Zero-Dep libproofplane.so & CPython _native.so
+        run: bash csrc/build_native.sh
+
+      - name: Run Native C99 Test & Sub-4ns Microbenchmark
+        run: |
+          make c99-test
+          make c99-bench
+
+      - name: Run Python Test Suite, 1M 3-Way DRT & 30-Mutant IronSpec++
+        run: |
+          PYTHONPATH=python pytest -v tests/test_automata.py
+          PYTHONPATH=python python3 tests/test_drt_fuzz.py
+          python3 tests/test_spec_mutation.py
+
+      - name: Run E2E Cluster Chaos & 4-Way Ablation Evaluations
+        run: |
+          PYTHONPATH=python python3 tests/bench_50ns.py
+          PYTHONPATH=python python3 tests/eval_e2e_cluster.py
+          PYTHONPATH=python python3 tests/eval_ablation.py
+          python3 paper/generate_figures.py
+
+      - name: Verify Rust no_std FFI Crate
+        run: |
+          cd rust/proofplane-rs
+          cargo test --verbose
+          cargo check --no-default-features
+
+      - name: Privacy & Zero-Leak Audit
+        run: make privacy

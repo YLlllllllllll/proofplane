@@ -1,0 +1,80 @@
+{
+  "total_bugs": 40,
+  "wave12_bugs": 26,
+  "wave3_unseen_bugs": 14,
+  "total_engines": 8,
+  "total_languages": 4,
+  "own_prs": 24,
+  "community_prs": 16,
+  "total_prs": 40,
+  "engines": [
+    {
+      "name": "vLLM",
+      "lang": "Python/C++",
+      "wave": "1-2",
+      "total": 6,
+      "prs": 2,
+      "by_law": {"A1": 3, "A2": 2, "A3": 1, "A4": 0, "A5": 0, "A6": 0}
+    },
+    {
+      "name": "vLLM-Ascend",
+      "lang": "Python",
+      "wave": "1-2",
+      "total": 2,
+      "prs": 1,
+      "by_law": {"A1": 1, "A2": 0, "A3": 1, "A4": 0, "A5": 0, "A6": 0}
+    },
+    {
+      "name": "LMCache",
+      "lang": "Python/C++",
+      "wave": "1-2",
+      "total": 5,
+      "prs": 1,
+      "by_law": {"A1": 2, "A2": 0, "A3": 1, "A4": 1, "A5": 0, "A6": 1}
+    },
+    {
+      "name": "SGLang",
+      "lang": "Python/Rust",
+      "wave": "1-2",
+      "total": 7,
+      "prs": 3,
+      "by_law": {"A1": 2, "A2": 1, "A3": 1, "A4": 0, "A5": 1, "A6": 2}
+    },
+    {
+      "name": "NVIDIA Dynamo",
+      "lang": "Rust/Python",
+      "wave": "1-2",
+      "total": 6,
+      "prs": 3,
+      "by_law": {"A1": 2, "A2": 0, "A3": 0, "A4": 2, "A5": 1, "A6": 1}
+    },
+    {
+      "name": "TensorRT-LLM*",
+      "lang": "Python/C++",
+      "wave": "3-unseen",
+      "commit": "7f2f43b7",
+      "total": 5,
+      "prs": 5,
+      "by_law": {"A1": 0, "A2": 0, "A3": 3, "A4": 2, "A5": 0, "A6": 0}
+    },
+    {
+      "name": "Mooncake*",
+      "lang": "C++",
+      "wave": "3-unseen",
+      "commit": "12227d25",
+      "total": 4,
+      "prs": 4,
+      "by_law": {"A1": 2, "A2": 1, "A3": 0, "A4": 1, "A5": 0, "A6": 0}
+    },
+    {
+      "name": "llm-d*",
+      "lang": "Go",
+      "wave": "3-unseen",
+      "commit": "ea0c8d2a",
+      "total": 5,
+      "prs": 5,
+      "by_law": {"A1": 1, "A2": 1, "A3": 0, "A4": 2, "A5": 0, "A6": 1}
+    }
+  ],
+  "by_law_total": {"A1": 13, "A2": 5, "A3": 7, "A4": 8, "A5": 2, "A6": 5}
+}

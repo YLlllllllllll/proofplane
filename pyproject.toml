@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proofplane"
+version = "5.1.0"
+description = "Six Universal Laws of Distributed Serving — Proved in Lean 4, Compiled to Zero-Dep 2.5–61ns Native Shields"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+keywords = ["formal-verification", "lean4", "llm-serving", "distributed-systems", "circuit-breaker", "vllm", "sglang"]
+
+[project.scripts]
+proofplane = "proofplane.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["python"]

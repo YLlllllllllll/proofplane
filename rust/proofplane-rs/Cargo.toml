@@ -1,0 +1,17 @@
+[package]
+name = "proofplane-rs"
+version = "5.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Zero-dependency no_std-compatible Rust bindings to ProofPlane Lean 4 verified serving control-plane automata."
+repository = "https://github.com/YLlllllllllll/proofplane"
+keywords = ["llm-serving", "formal-verification", "lean4", "distributed-systems", "circuit-breaker"]
+categories = ["concurrency", "network-programming", "no-std"]
+
+[features]
+default = ["std"]
+std = []
+
+[lib]
+name = "proofplane_rs"
+path = "src/lib.rs"
