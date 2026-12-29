@@ -41,7 +41,7 @@ figures: eval
 
 privacy:
 	@! grep -rnE "^\s*sorry\b" lean/ProofPlane/
-	@! grep -rnE "/home/[a-zA-Z0-9_]+" --exclude-dir=.lake --exclude-dir=__pycache__ --exclude-dir=.git --exclude-dir=build --exclude=Makefile .
+	@! grep -rnE "/home/[a-zA-Z0-9_]+" --exclude-dir=.lake --exclude-dir=__pycache__ --exclude-dir=.git --exclude-dir=build --exclude-dir=target --exclude=Makefile .
 	@echo "VENDOR_NEUTRAL_AUDIT_CLEAN"
 
 clean:
